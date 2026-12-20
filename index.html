@@ -3,8 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>GU BOX – Quà tặng theo 12 cung hoàng đạo</title>
-<meta name="description" content="Chọn quà theo 12 cung hoàng đạo cùng GU BOX. Khám phá nến thơm, móc khóa, sổ tay và thiệp với lời chúc dành riêng cho người nhận.">
+<title>GU BOX – Hộp quà theo 12 cung hoàng đạo</title>
+<meta name="description" content="Chọn hộp quà theo cung của người bạn thương, từ hương nến đến món phụ kiện nhỏ. Viết thêm lời chúc của riêng bạn trên tấm thiệp đi kèm.">
+<link rel="canonical" href="https://gubox.click/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GU BOX">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://gubox.click/">
+<meta property="og:title" content="GU BOX – Hộp quà theo 12 cung hoàng đạo">
+<meta property="og:description" content="Chọn hộp quà theo cung của người bạn thương, từ hương nến đến món phụ kiện nhỏ. Viết thêm lời chúc của riêng bạn trên tấm thiệp đi kèm.">
+<meta property="og:image" content="https://gubox.click/gu-box-share.jpg">
+<meta property="og:image:secure_url" content="https://gubox.click/gu-box-share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hộp quà GU BOX màu tím lilac thắt nơ hồng, nến thơm và móc khóa cung Song Ngư.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GU BOX – Hộp quà theo 12 cung hoàng đạo">
+<meta name="twitter:description" content="Chọn hộp quà theo cung của người bạn thương, từ hương nến đến món phụ kiện nhỏ. Viết thêm lời chúc của riêng bạn trên tấm thiệp đi kèm.">
+<meta name="twitter:image" content="https://gubox.click/gu-box-share.jpg">
+<meta name="twitter:image:alt" content="Hộp quà GU BOX màu tím lilac thắt nơ hồng, nến thơm và móc khóa cung Song Ngư.">
 <meta name="theme-color" content="#fff9fb">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234c214b'/%3E%3Cpath d='M23 20A10 10 0 0 1 13 6a10 10 0 1 0 10 14' fill='%23fbd5eb'/%3E%3Ccircle cx='22' cy='10' r='2' fill='%23fbd5eb'/%3E%3C/svg%3E">
 <link rel="preload" href="hero.webp" as="image" fetchpriority="high">
@@ -1113,7 +1131,7 @@ function render(first=false){
   if(motion)motion.revert();
   menuOpen=false;
   document.documentElement.lang=lang;
-  document.title=route==='about'?t('Giới thiệu','About us')+' – GU BOX':route==='contact'?t('Liên hệ','Contact')+' – GU BOX':t('GU BOX – Quà tặng theo 12 cung hoàng đạo','GU BOX – Zodiac gifts');
+  document.title=route==='about'?t('Giới thiệu','About us')+' – GU BOX':route==='contact'?t('Liên hệ','Contact')+' – GU BOX':t('GU BOX – Hộp quà theo 12 cung hoàng đạo','GU BOX – Zodiac gifts');
   const content=route==='about'?aboutPage():route==='contact'?contactPage():hero()+collection()+gift()+categories()+meaning()+story();
   toID('page').innerHTML=header()+'<main tabindex="-1" id="main">'+content+'</main>'+footer();
   all('header a[href="#'+route+'"]').forEach(a=>a.setAttribute('aria-current','page'));
