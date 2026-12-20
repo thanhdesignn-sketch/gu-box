@@ -235,7 +235,7 @@ p{color:var(--body);font-size:clamp(1rem,1.14vw,1.1875rem);line-height:1.68}
  button:hover .frame .picture{transform:scale(1.075)}
  .sign-item:hover .reveal-plus,.sign-item:focus-visible .reveal-plus{opacity:1;transform:none}
  .hero-photo:hover .picture{transform:scale(1.035)}
- .product:hover svg{transform:rotate(90deg)}
+ 
 }
 .band{background:#f8ebf0}
 .feature{display:grid;grid-template-columns:47% 1fr;align-items:center;gap:7%;padding-block:var(--space)}
@@ -282,19 +282,19 @@ footer .languages button[aria-pressed=true]{color:white}
 footer .languages button:hover{color:white}
 
 html:has(dialog[open]){overflow:hidden}
-dialog{position:fixed;background:var(--paper);color:var(--ink);border:none;padding:0;max-height:min(90dvh,900px);--outer:32px;--inset:14px;--inner:calc(var(--outer) - var(--inset));border-radius:var(--outer);box-shadow:0 26px 80px #28082520;overflow:hidden;width:min(94%,920px);max-width:unset;margin:auto;overscroll-behavior:contain;scrollbar-width:thin}
+dialog{position:fixed;background:var(--paper);color:var(--ink);border:none;padding:0;max-height:var(--pop-limit);--outer:32px;--inset:14px;--inner:calc(var(--outer) - var(--inset));border-radius:var(--outer);box-shadow:0 26px 80px #28082520;overflow:hidden;width:min(94%,920px);max-width:unset;margin:auto;overscroll-behavior:contain;scrollbar-width:thin}
 dialog::backdrop{background:rgba(40,15,38,.48);backdrop-filter:blur(5px)}
 .close-dialog{position:absolute;right:18px;top:18px;background:var(--paper);width:40px;height:40px;border:1px solid var(--line);z-index:2;transition:background .25s,color .25s}
 
 /* Keep the media and action row outside the desktop text scroller. */
-.d-layout{--pad-l:38px;--pad-r:26px;display:grid;grid-template-columns:49% minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;height:auto;min-height:min(466px,90dvh);max-height:min(90dvh,900px);padding:var(--inset);overflow:hidden}
+.d-layout{--pad-l:38px;--pad-r:26px;display:grid;grid-template-columns:49% minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;height:auto;min-height:min(466px,var(--pop-limit));max-height:var(--pop-limit);padding:var(--inset);overflow:hidden}
 .d-scroll{display:contents}
 .d-scroll .frame{grid-row:1/-1}
 .d-scroll,.d-body{min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#dabaCE transparent}
 .d-actions{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px var(--pad-r) 12px var(--pad-l);background:var(--paper)}
 .d-actions .btn{margin:0}
 .d-actions .steppers{flex-shrink:0}
-.d-actions .btn:only-child{max-width:100%}
+.d-layout:not(.zodiac) .d-actions .btn{max-width:100%}
 .d-layout .frame{container-type:size;aspect-ratio:auto;width:100%;align-self:stretch;border-radius:var(--inner);min-height:0}
 .d-layout .frame .picture{width:max(100cqw,100cqh);height:max(100cqw,100cqh);inset:50% auto auto 50%;transform:translate(-50%,-50%) scale(1.016)}
 .d-body{margin-top:46px;overflow-y:auto;min-width:0;padding:4px var(--pad-r) 0 var(--pad-l)}
@@ -306,7 +306,7 @@ dialog::backdrop{background:rgba(40,15,38,.48);backdrop-filter:blur(5px)}
 .d-spec dt{font-weight:500}
 .d-spec dd{color:var(--body)}
 dialog.finder{width:min(92%,650px)}
-.searcher{display:flex;flex-direction:column;max-height:85dvh;padding:34px 24px 24px}
+.searcher{display:flex;flex-direction:column;max-height:var(--pop-limit);padding:34px 24px 24px}
 .searcher h2{font-size:2.35rem;margin-right:28px}
 .query{position:relative;margin:22px 0}
 .query input{appearance:none;padding:13px 16px 13px 44px;border:1px solid #bc9bb5;border-radius:16px;width:100%;font-size:1rem;min-height:48px;background:#fffcfe}
@@ -375,12 +375,12 @@ dialog.finder{width:min(92%,650px)}
 }
 @media(max-width:840px){
  dialog{--inset:10px;--outer:26px}
- dialog.viewer{width:min(92%,430px);max-height:min(calc(100dvh - 28px),900px)}
+ dialog.viewer{width:min(92%,430px);max-height:var(--pop-limit)}
  .d-layout{--pad-l:16px;--pad-r:16px;display:flex;flex-direction:column;height:auto;min-height:0;max-height:inherit}
- .d-layout.zodiac{height:min(calc(100dvh - 28px),810px)}
+ .d-layout.zodiac{height:min(var(--pop-limit),810px)}
  .d-scroll{display:block;overflow-y:auto;flex:1 1 auto;min-height:0;border-radius:var(--inner) var(--inner) 0 0}
  .d-actions{flex:none;padding-block:14px 10px;border-top:1px solid var(--line)}
- .d-actions .btn:only-child{width:100%}
+ .d-layout:not(.zodiac) .d-actions .btn{width:100%}
  .d-layout .frame{width:100%;aspect-ratio:1.08/1;min-height:auto;max-height:clamp(210px,calc(100dvh - 474px),380px)}
  .d-body{margin:0;overflow:visible;padding:23px var(--pad-r) 12px var(--pad-l)}
  .viewer .close-dialog{top:calc(var(--inset) + 9px);right:calc(var(--inset) + 9px);background:#fff9fbf5;border:1px solid #4c214b1a}
@@ -444,7 +444,7 @@ dialog.finder{width:min(92%,650px)}
  .colophon .languages{font-size:.76rem}
  .d-layout{--pad-l:12px;--pad-r:12px}
  .d-body h2{font-size:2.3rem}
- dialog{width:min(92%,470px);max-height:90dvh}
+ dialog{width:min(92%,470px);max-height:var(--pop-limit)}
  .finder .close-dialog{top:14px;right:14px}
  .searcher{padding:26px 20px}
  .searcher h2{font-size:2rem}
@@ -532,7 +532,7 @@ dialog.finder{width:min(92%,650px)}
  .d-body p:not(.kicker){font-size:1rem;line-height:1.5}
  .d-actions .btn{min-height:46px}
  .d-body h2{font-size:clamp(2rem,8.6vw,2.4rem)}
- .searcher{max-height:86dvh}
+ .searcher{max-height:var(--pop-limit)}
  .result{min-height:70px}
  .product .card-title{line-height:1.23}
  .product-title svg{display:none}
@@ -556,7 +556,7 @@ dialog.finder{width:min(92%,650px)}
 }
 @media(max-height:539px) and (min-width:568px){
  dialog.viewer{width:min(94%,780px)}
- .d-layout,.d-layout.zodiac{--pad-l:20px;--pad-r:10px;display:grid;grid-template-columns:41% minmax(0,1fr);height:90dvh}
+ .d-layout,.d-layout.zodiac{--pad-l:20px;--pad-r:10px;display:grid;grid-template-columns:41% minmax(0,1fr);height:var(--pop-limit)}
  .d-scroll{display:contents}
  .d-layout .frame{aspect-ratio:auto;align-self:stretch;max-height:none}
  .d-body{margin:52px 0 0;overflow-y:auto;padding:2px var(--pad-r) 0 var(--pad-l)}
@@ -565,7 +565,7 @@ dialog.finder{width:min(92%,650px)}
  .d-actions .steppers{gap:4px}
  .d-body h2{font-size:2.15rem;margin:11px 0}
  .d-body p.kicker{font-size:.75rem}
- .searcher{padding-block:15px;max-height:88dvh}
+ .searcher{padding-block:15px;max-height:var(--pop-limit)}
  .searcher h2{font-size:1.7rem}
  .query{margin-block:12px}
 }
@@ -597,8 +597,8 @@ dialog.finder{width:min(92%,650px)}
  padding-inline-end:0;
  padding-bottom:0;
 }
-.d-layout .d-actions:has(> .btn:only-child){justify-content:flex-end}
-.d-layout .d-actions > .btn:only-child{width:auto}
+.d-layout:not(.zodiac) .d-actions{justify-content:flex-end}
+.d-layout:not(.zodiac) .d-actions > .btn{width:auto}
 /* Match the visual heights while retaining 44px touch targets. */
 .d-layout .d-actions{--size:40px;--hit:-3px;--label:.875rem;--px:20px}
 .d-layout .d-actions .btn{position:relative;min-height:var(--size);padding:7px var(--px);font-size:var(--label)}
@@ -624,7 +624,7 @@ dialog.finder{width:min(92%,650px)}
  .btn::after,.view-mode::after{content:"";position:absolute;inset:-2px 0;border-radius:inherit}
  .actions{gap:8px}
  .actions .btn{flex:none}
- .d-actions .btn:only-child{width:auto}
+ .d-layout:not(.zodiac) .d-actions .btn{width:auto}
  .d-actions{padding-block:12px 10px}
  .view-mode{gap:6px}
 }
@@ -679,10 +679,314 @@ dialog.finder{width:min(92%,650px)}
  .reach-list a{font-size:.875rem;gap:12px}
  .reach-zalo img{width:clamp(88px,26vw,112px)}
 }
+/* Shopping controls */
+.header-bag,.quick,.bag-x,.erase,.qty button{display:inline-grid;place-items:center;position:relative;flex:none}
+.header-bag{width:40px;height:44px;margin-right:-7px}
+.bag-num{position:absolute;top:1px;right:-1px;background:var(--deep);border:2px solid var(--paper);color:white;border-radius:20px;min-width:20px;padding:1px 4px;font-size:10px;line-height:15px;text-align:center}
+.shop-photo{position:relative}
+.shop-photo .frame:hover .picture{transform:scale(1.055)}
+.product-grid{align-items:stretch}
+.product{display:flex;flex-direction:column;container-type:inline-size}
+.product .card-title{margin-top:16px;font-size:clamp(1.26rem,10cqw,1.95rem);letter-spacing:-.038em}
+.card-money{color:var(--berry);font-size:clamp(.86rem,5.65cqw,1.04rem);font-weight:500;display:block;line-height:1.5;font-variant-numeric:tabular-nums}
+.product .card-money{padding:4px 0 14px}
+.shop-controls,.gift-shop,.see{display:flex;align-items:center}
+.shop-controls{margin-top:auto;justify-content:space-between;gap:6px}
+.see{color:var(--plum);font-size:.86rem;gap:5px;min-height:40px;font-weight:500;white-space:nowrap}
+.product .see{font-size:clamp(.77rem,5.25cqw,.92rem)}
+.see:hover{color:var(--berry)}
+.see:hover svg{transform:translateX(3px)}
+.product svg{margin:0}
+.shop-controls .btn,.gift-shop .btn{min-height:41px;font-size:.86rem;line-height:1.3;padding:9px 18px;white-space:nowrap}
+.shop-controls .btn{padding-inline:clamp(10px,6.3cqw,24px);font-size:clamp(.78rem,5.25cqw,.92rem)}
+.quick,.bag-x{width:44px;height:44px;border-radius:50%;background:var(--paper);color:var(--plum);transition:background .24s,color .24s,transform .24s}
+.shop-photo .quick{position:absolute;bottom:12px;right:12px;box-shadow:0 3px 12px #48153f1c}
+.quick:hover{color:var(--paper);background:var(--deep);transform:translateY(-2px)}
+.gift-shop{gap:14px;flex-wrap:wrap;margin-top:22px}
+.gift-shop .quick,.bag-x{border:1px solid #d8c5d0}
+.gift-shop .card-money{margin-right:auto;font-size:1.14rem}
+@container(max-width:214px){
+ .product .shop-controls{flex-direction:column;align-items:stretch;gap:2px}
+ .product .card-money{padding-bottom:0}
+ .product .card-title{margin-top:11px}
+ .shop-photo .quick{width:37px;height:37px;bottom:8px;right:8px}
+ .shop-photo .quick svg{width:18px}
+ .shop-photo .quick:before,.erase:before{content:'';position:absolute;inset:-4px}
+ .product .see{font-size:.79rem;gap:2px}
+}
+.pd{padding-bottom:var(--space)}
+.crumb{display:flex;align-items:center;gap:10px;margin:28px 0 34px;font-size:.84rem;color:var(--soft);flex-wrap:wrap}
+.crumb span,.crumb a:hover{color:var(--plum)}
+.crumb svg{color:#b386a2}
+.pd-grid{display:grid;grid-template-columns:1.08fr 1fr;gap:6%;align-items:start}
+.pd-art{border-radius:15px;width:100%;align-self:start}
+.pd-content{padding-top:10px;min-width:0}
+.pd h1,html:lang(en) .pd h1{font:390 clamp(2.6rem,4.1vw,4.8rem)/1.03 var(--serif);letter-spacing:-.05em;margin:16px 0 8px}
+.pd-price{color:var(--berry);font-size:1.28rem;font-weight:500}
+.pd-desc,.care p{font-size:.97rem;line-height:1.66}
+.pd-desc{margin:16px 0 22px}
+.pd-variants{display:grid;grid-template-columns:1.35fr 1fr;gap:13px;padding-top:20px;border-top:1px solid var(--line)}
+.pd-variants label:only-child{grid-column:1/-1}
+.pd-variants label,.pd-qty,.care summary{color:var(--plum);font-weight:500;font-size:.9rem}
+.picker{display:inline-flex;position:relative;align-items:center;min-width:0}
+.picker select{appearance:none;border-radius:40px;border:1px solid #d7c4d1;background:transparent;color:var(--ink);font:inherit;font-weight:400;width:100%;padding:0 34px 0 16px;height:45px;cursor:pointer}
+.picker select:focus-visible,.care summary:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
+.picker svg{position:absolute;right:14px;transform:rotate(90deg);pointer-events:none}
+.pd .picker{width:100%;margin-top:8px}
+.scent,.trial{display:flex;gap:14px;align-items:center;background:#f8ebf1;border-radius:14px;padding:11px;margin-top:16px}
+.scent .frame{width:56px;flex:none;border-radius:7px}
+.scent strong{font-size:.84rem;font-weight:500;color:var(--plum)}
+.scent p,.trial p{font-size:.83rem;line-height:1.5}
+.pd-qty,.line-foot,.line-head,.bag-top,.subtotal,.care summary{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pd-qty{margin:21px 0}
+.qty{display:inline-flex;align-items:center;justify-content:space-between;border:1px solid #dbc9d5;border-radius:30px;font-size:.92rem;font-weight:400;line-height:1;color:var(--deep)}
+.qty button{width:41px;height:40px;border-radius:50%}
+.qty button:disabled{opacity:.36}
+.qty button:hover:not(:disabled),.bag-x:hover,.erase:hover{background:#f6e7ef}
+.qty span{min-width:26px;text-align:center}
+.pd-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px}
+.pd-buttons .btn{min-width:0;padding:10px 6px;gap:7px;min-height:49px}
+.care{margin-top:24px;border-block:1px solid var(--line)}
+.care summary{list-style:none;cursor:pointer;padding:17px 0}
+.care summary::-webkit-details-marker{display:none}
+.care svg{transform:rotate(90deg)}
+.care[open] svg{transform:rotate(-90deg)}
+.care p{padding-bottom:18px}
+#basket{margin:0;inset:0 0 0 auto;width:min(455px,96vw);height:100dvh;max-height:100dvh;max-width:100%;border-radius:24px 0 0 24px;--pad:28px;box-shadow:-8px 0 45px #26062321}
+#basket[open]{display:flex;flex-direction:column}
+#basket::backdrop{background:rgba(48,17,41,.35);backdrop-filter:blur(3px)}
+.bag-top,.bag-bottom{padding:20px var(--pad);flex:none}
+.bag-top{border-bottom:1px solid var(--line);padding-top:max(env(safe-area-inset-top),20px)}
+.bag-top h2{font-size:2.08rem;padding-top:6px;letter-spacing:-.04em}
+.bag-top h2 span{font:400 1rem var(--sans);color:var(--berry);vertical-align:middle}
+.bag-x{width:38px;height:38px}
+.bag-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding-inline:var(--pad);scrollbar-width:thin;scrollbar-color:#dec8d7 transparent}
+.line-item{display:grid;grid-template-columns:24% minmax(0,1fr);gap:16px;padding:22px 0}
+.line-item+.line-item{border-top:1px solid var(--line)}
+.line-item .frame{border-radius:10px}
+.line-main{min-width:0}
+.line-head h3,.bag-empty h3{font:415 1.45rem/1.18 var(--serif);letter-spacing:-.035em;color:var(--deep)}
+.erase{width:33px;height:33px;color:var(--soft);border-radius:50%;margin:-4px -6px 0 0}
+.line-options{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.line-options select{height:33px;color:var(--soft);font-size:.78rem;padding:0 24px 0 10px;border-color:var(--line)}
+.line-options .picker svg{width:11px;right:8px}
+.line-foot{margin-top:10px;color:var(--body);font-size:.84rem;flex-wrap:wrap}
+.line-foot .qty{font-size:.82rem}
+.line-foot .qty button{width:33px;height:33px}
+.line-foot .qty span{min-width:20px}
+.line-foot strong,.subtotal strong{font-weight:500;color:var(--plum);font-variant-numeric:tabular-nums}
+.line-foot strong{font-size:.95rem}
+.trial{padding:15px;margin:0 0 22px}
+.bag-bottom{border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom),12px);text-align:center}
+.subtotal{margin-bottom:17px;font-size:1rem;color:var(--plum)}
+.subtotal strong{font-size:1.18rem}
+.bag-bottom .btn{width:100%;gap:9px;min-height:48px}
+.continue{min-height:42px;font-size:.86rem;margin-top:5px;color:var(--deep)}
+.continue:hover{text-decoration:underline}
+.bag-empty{text-align:center;padding:40px var(--pad);margin:auto;overflow:auto}
+.bag-empty>svg{color:var(--berry)}
+.bag-empty h3{font-size:1.85rem;margin:20px 0 8px}
+.bag-empty p{font-size:.92rem;margin:0 auto 22px;max-width:30ch}
+.bag-empty .btn{gap:8px}
+@media(max-width:1020px){
+ .tools{gap:9px}
+ .gift-shop{gap:10px}
+ .gift-shop .card-money{width:100%}
+ .gift-shop .see{margin-right:auto}
+ .pd-grid{gap:4%;grid-template-columns:1fr 1.12fr}
+ .pd-content{padding-top:0}
+ .pd-buttons .btn{font-size:.84rem}
+}
+@media(max-width:760px){
+ .crumb{gap:5px;font-size:.76rem;margin:17px 0 20px}
+ .pd-grid{display:block}
+ .pd-art{position:relative;top:auto;border-radius:12px}
+ .pd-content{padding-top:23px}
+ .pd h1,html:lang(en) .pd h1{font-size:2.5rem;margin:12px 0 2px}
+ .pd-price{font-size:1.08rem}
+ .pd-desc,.care p{font-size:.91rem}
+ .pd-desc{margin:12px 0 16px}
+ .pd-buttons{gap:8px}
+ .pd-buttons .btn{min-height:44px;gap:5px;font-size:.8rem;padding-inline:4px}
+ .pd-variants label,.pd-qty,.care summary{font-size:.84rem}
+ .scent{gap:10px}
+ .scent p{font-size:.78rem}
+ .pd-qty{margin:16px 0}
+ .basket .btn{min-height:44px}
+ .header-bag{margin-right:0}
+ #basket{--pad:20px;border-radius:20px 0 0 20px}
+ .bag-top h2{font-size:1.87rem}
+ .line-item{gap:12px;padding:18px 0}
+ .line-head h3{font-size:1.3rem}
+ .line-foot strong{font-size:.875rem}
+}
+@media(max-width:480px){
+ .tools .languages button[aria-pressed=true],.tools .languages span{display:none}
+ .tools{gap:2px}
+ .brand{font-size:1.64rem}
+ .product-grid{gap:24px 13px}
+ .product .card-title{font-size:clamp(1.11rem,5.1vw,1.42rem)}
+}
+@media(max-width:365px){
+ #basket{--pad:15px}
+ .brand{font-size:1.48rem}
+ .pd-buttons .btn{font-size:.755rem}
+ .pd-buttons .btn svg{display:none}
+ .gift-shop{gap:6px}
+ .gift-shop .btn{padding-inline:12px}
+ .product .card-title{font-size:5vw}
+ .line-item{gap:9px;grid-template-columns:22% minmax(0,1fr)}
+ .line-options select{font-size:.74rem;padding-left:7px;padding-right:19px}
+ .line-options .picker svg{right:5px}
+}
+@media(max-height:510px){
+ .bag-top,.bag-bottom{padding-block:8px}
+ .subtotal,.continue{margin:0}
+ .bag-bottom .btn{min-height:39px}
+ .continue{min-height:34px}
+}
+
+section[tabindex="-1"]:focus,main[tabindex="-1"]:focus{outline:none}
+@media(max-width:760px){
+ :root{scrollbar-gutter:auto}
+ #basket{width:min(92vw,430px)}
+ .pd-buttons{position:sticky;bottom:0;z-index:2;background:var(--paper);padding:12px 0 max(12px,env(safe-area-inset-bottom));margin-top:-5px;box-shadow:0 -12px 18px -21px #4c214b66}
+ .pd-buttons::before{content:'';position:absolute;inset:0 calc((100% - 100vw)/2);border-top:1px solid var(--line);background:var(--paper);z-index:-1}
+ .care{margin-top:5px}
+ .pd :is(button,select){scroll-margin-bottom:84px}
+ .product .card-money {font-size:.9rem}
+ .pd-variants label{min-width:0}
+ .bag-x{width:40px;height:40px}
+ .line-foot .qty button{width:36px;height:36px}
+}
+@media(max-width:360px){
+ .line-foot .qty button{width:32px}
+ .line-foot strong{font-size:.81rem}
+ .line-foot{gap:4px}
+ .line-options{gap:4px}
+ .line-options select{height:34px}
+}
+
+/* Keep dialogs within the current visible area. */
+dialog{--pop-limit:min(80vh,900px)}
+@supports(height:1dvh){dialog{--pop-limit:min(80dvh,900px)}}
+#modal.finder{
+ --pop-limit:min(calc(var(--visible-height,100dvh) * .8),900px);
+ top:var(--visible-top,0px);bottom:calc(100% - var(--visible-height,100dvh) - var(--visible-top,0px))
+}
+.bag-x{position:absolute;top:20px;right:var(--pad)}
+.bag-top h2{padding-right:42px}
+/* Compact only on phones, including touch devices in landscape. */
+@media(max-width:760px), (pointer:coarse) and (max-width:960px) and (max-height:540px){
+ #basket{margin:auto 0;height:var(--pop-limit);max-height:var(--pop-limit)}
+ .bag-x{position:relative;inset:auto;width:44px;height:44px}
+ #basket .bag-top{padding-block:20px 14px}
+ .bag-top h2{padding-right:0}
+ #basket .bag-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:16px var(--pad) 8px}
+ .subtotal,.continue{grid-column:1/-1}
+ .bag-bottom .btn{min-height:44px}
+ #basket>.bag-x{margin:8px var(--pad) 16px auto}
+ .bag-bottom .continue{justify-self:center}
+}
+@media(max-width:840px),(pointer:coarse){
+ .d-layout .close-dialog,.searcher .close-dialog{
+  position:relative;flex:none;inset:auto;min-height:44px;min-width:44px;width:44px;height:44px;
+  background:var(--paper);border:1px solid #d8c5d0;color:var(--plum)
+ }
+ .d-layout .d-actions{--size:40px;--hit:-2px;align-items:center;gap:10px;padding:10px 2px 2px}
+ .d-layout .steppers{margin-left:auto;gap:6px}
+ .d-layout:not(.zodiac) .d-actions .btn{flex:1}
+ .d-layout.zodiac .d-actions .btn{display:flex;align-items:center;gap:4px;white-space:nowrap}
+ .finder .searcher{padding:20px 16px 12px}
+ .finder .searcher h2{margin:0;font-size:1.85rem}
+ .finder .query{margin:12px 0}
+ .finder .results{min-height:0;padding-bottom:6px;border-bottom:1px solid var(--line)}
+ .searcher .close-dialog{margin:10px 0 0 auto}
+ .pd .picker select{font-size:16px}
+ .pd-variants{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+ .pd-variants select{padding-left:13px;padding-right:28px}
+ .pd-variants .picker svg{right:10px}
+}
+@media(max-width:840px) and (min-height:540px),(max-width:567px){
+ #modal.viewer .d-layout .frame{max-height:clamp(148px,calc(var(--pop-limit) - 380px),360px)}
+ #modal.viewer .d-layout:not(.zodiac) .frame{max-height:clamp(152px,calc(var(--pop-limit) - 304px),372px)}
+ .d-body{padding-top:18px;padding-bottom:8px}
+ .d-body h2{margin:10px 0}
+ .d-body p:not(.kicker){margin:8px 0;font-size:.95rem;line-height:1.45}
+ .d-spec{margin-top:12px}
+ .d-spec div{padding-block:8px;font-size:.825rem}
+ .d-layout.zodiac{height:min(var(--pop-limit),724px)}
+}
+@media(max-width:360px){
+ .d-layout .d-actions{--px:11px;--size:38px;--label:.77rem;gap:7px}
+ .pd-variants .picker select{padding-left:10px}
+ .pd-variants{gap:8px}
+ .bag-bottom .btn{font-size:.77rem;padding-inline:9px;gap:5px}
+}
+@media(max-height:539px) and (min-width:568px) and (max-width:1024px){
+ .d-layout .d-body{margin-top:4px}
+ .d-layout .d-actions{--px:10px;--label:.79rem}
+}
+@media(max-height:510px){
+ .bag-x{top:4px}
+}
+@media(max-width:760px) and (max-height:510px), (pointer:coarse) and (max-width:960px) and (max-height:510px){
+ #basket .bag-x{top:auto}
+ #basket .bag-top,#basket .bag-bottom{padding-block:6px}
+ #basket .bag-top h2{font-size:1.5rem}
+
+ #basket .line-item{padding-block:12px}
+}
+@media(max-height:510px){
+ .finder .searcher{padding:10px 14px}
+ .finder .searcher h2{display:none}
+ .finder .query{margin:0 0 8px}
+ .finder .searcher .close-dialog{margin-top:5px}
+}
+@media(pointer:coarse){
+ .d-layout .d-body{margin-top:0}
+}
+@media(pointer:coarse) and (min-width:841px){
+ .d-layout .d-body{margin-top:12px}
+}
+:where(select,summary,button,a,input,label){-webkit-tap-highlight-color:transparent}
+html.using-touch :is(button,a,input,select,summary,[tabindex]):focus{outline:none!important}
+html.using-touch .sign-item:focus-visible .frame::after{content:none}
+html.using-touch .query input:focus{border-color:#bc9bb5}
+@media(max-width:389px){
+ .pd-buttons .btn svg{display:none}
+}
+@media(min-width:761px) and (max-width:880px){
+ .pd-buttons .btn{font-size:.8rem;padding-inline:4px;gap:4px}
+}
+@media(min-width:568px) and (max-height:539px) and (max-width:840px), (min-width:841px) and (pointer:coarse){
+ .d-layout .d-actions{padding-inline-start:var(--pad-l)}
+}
+@media(min-width:568px) and (max-width:645px) and (max-height:539px){
+ .d-layout .d-actions{--px:8px;--size:36px;gap:7px;--label:.76rem}
+}
+@media(max-height:510px) and (min-width:841px) and (pointer:fine){
+
+ .finder .searcher{padding-right:72px}
+}
+/* Compact the search toolbar when the keyboard leaves little height. */
+#modal.short-finder .searcher{
+ display:grid;grid-template-columns:minmax(0,1fr) 44px;
+ grid-template-rows:44px minmax(0,1fr);gap:6px 8px;padding:10px 12px 8px
+}
+.short-finder .searcher h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.short-finder .searcher .query{margin:0;min-width:0}
+.short-finder .query input{min-height:44px;height:44px;padding-block:6px}
+.short-finder .searcher .close-dialog{grid-area:1/2;position:static;margin:0;width:44px;height:44px}
+.short-finder .results{grid-column:1/-1;border:0;height:auto;min-height:0;max-height:48dvh;padding:0}
+.short-finder .result{min-height:56px;padding:5px 6px;gap:10px}
+.short-finder .result .frame{width:42px;height:42px}
+.short-finder .result .small{font-size:.74rem}
 </style>
 </head>
 <body>
 <div id="page"></div>
+<dialog id="basket" aria-labelledby="basket-title"></dialog>
 <dialog id="modal" aria-labelledby="dialog-title"></dialog>
 <noscript>Vui lòng bật JavaScript để khám phá bộ sưu tập GU BOX. Please enable JavaScript to explore the collection.</noscript>
 <script>/*!
@@ -786,7 +1090,7 @@ function header(){
    <nav aria-label="${t('Điều hướng chính','Main navigation')}">${links}</nav>
    <div class="mobileBtns"><button class="icon-btn" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Menu">${icon('menu',22)}</button><button class="icon-btn" data-search aria-label="${t('Tìm kiếm','Search')}">${icon('search')}</button></div>
    ${brand()}
-   <div class="tools">${languages()}<span class="divide"></span><button class="icon-btn" data-search aria-label="${t('Tìm kiếm','Search')}">${icon('search',21)}</button><a href="#contact">${icon('mail',19)} ${t('Liên hệ','Contact')}</a></div>
+   <div class="tools">${languages()}<span class="divide"></span><button class="icon-btn" data-search aria-label="${t('Tìm kiếm','Search')}">${icon('search',21)}</button><a href="#contact">${icon('mail',19)} ${t('Liên hệ','Contact')}</a>${bagButton()}</div>
  </div>
  <nav class="menu" id="menu" hidden aria-label="${t('Điều hướng trên di động','Mobile navigation')}"><a href="#home">${t('Trang chủ','Home')}</a>${links}<a href="#contact">${t('Liên hệ','Contact')}</a></nav>
  </header>`
@@ -836,13 +1140,13 @@ function gift(){
  <h2 id="gift-title">${boxName()}</h2>
  <p>${t('Bốn món nhỏ gói trong hộp giấy cứng 22 × 18 × 8 cm, dành cho một Song Ngư mê hương hoa dịu nhẹ.','Four little gifts in a 22 × 18 × 8 cm keepsake box, for a Pisces who loves soft floral scents.')}</p>
  <div class="details">${boxItems.map(([x,y,title,info],i)=>`<div class="detail"><button data-part="${i}" aria-controls="part-${i}" aria-expanded="${selected===i}">${L(title)}${icon('plus',19)}</button><div id="part-${i}" class="part-info" ${selected===i?'':'hidden'}><p>${L(info)}</p></div></div>`).join('')}</div>
+ ${giftBar()}
  </div></div></section>`
 }
 function categories(){
  return `<section class="wrap products" id="products" aria-labelledby="products-title">
  <div class="section-head" data-appear><h2 id="products-title">${t('Sản phẩm của GU BOX','Explore our gifts')}</h2></div>
- <div class="product-grid">${goods.map(([name,small],i)=>`<button type="button" class="product" data-detail="p${i}">
- <span class="frame">${photo('products',i)}</span><span class="product-title"><span class="card-title">${L(name)}</span>${icon('plus',18)}</span><span class="small">${L(small)}</span></button>`).join('')}</div>
+ <div class="product-grid">${goods.map((_,i)=>shopCard(i)).join('')}</div>
  </section>`
 }
 function meaning(){
@@ -910,6 +1214,223 @@ function contactPage(){
  </section>`
 }
 
+// Local demo prices in Vietnamese dong.
+const priceList=[189000,59000,129000,29000,449000];
+const slugs=['nen-thom','moc-khoa','so-tay','thiep-chuc-mung','hop-qua-song-ngu'];
+const basket=toID('basket'), storageKey='gu-box-local-cart-v1';
+lineIcons.bag='<path d="M4 7.5h16L21 21H3L4 7.5Z"/><path d="M8.5 9V6a3.5 3.5 0 0 1 7 0v3"/>';
+lineIcons.bagAdd=lineIcons.bag+'<path d="M9.3 14.7h5.4M12 12v5.4"/>';
+lineIcons.minus='<path d="M5 12h14"/>';
+lineIcons.trash='<path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>';
+lineIcons.check='<path d="M4 13l5 5L20 6"/>';
+const currency=n=>n.toLocaleString('vi-VN')+'\u00a0₫';
+const basePrice=id=>(id===0?t('Từ ','From '):'')+currency(priceList[id]);
+const itemName=id=>id===4?boxName():L(goods[id][0]);
+const itemPic=id=>photo(id===4?'editorial':'products',id===4?0:id,itemName(id));
+const itemLink=(id,z)=>'#san-pham/'+slugs[id]+(z==null?'':'/'+z);
+const unit=x=>priceList[x.id]+(x.id===0&&x.size===300?40000:0);
+const cost=items=>items.reduce((s,x)=>s+unit(x)*x.qty,0);
+const count=items=>items.reduce((s,x)=>s+x.qty,0);
+const variant=x=>[x.id,x.z,x.size].join('-');
+function productRoute(key){
+ const [base,slug,z,...other]=key.split('/'),id=slugs.indexOf(slug);
+ if(base!=='san-pham'||id<0||other.length||z!==undefined&&!/^(?:[0-9]|1[01])$/.test(z))return null;
+ return {id,z:id===4||z===undefined?11:Number(z)};
+}
+function restored(){
+ try{
+  const list=JSON.parse(localStorage.getItem(storageKey));
+  return list.filter(x=>x&&Number.isInteger(x.id)&&x.id>=0&&x.id<5&&Number.isInteger(x.z)&&x.z>=0&&x.z<12&&(x.id!==4||x.z===11)&&[250,300].includes(x.size)&&Number.isSafeInteger(x.qty)&&x.qty>0&&x.qty<=999);
+ }catch{return []}
+}
+let cart=restored(),choice,order=null,stage='cart';
+const bagLabel=()=>t('Giỏ hàng','Cart');
+const buy=()=>t('Mua ngay','Buy now');
+const see=()=>t('Xem chi tiết','View details');
+function bagButton(){
+ const n=count(cart);
+ return `<button type="button" class="header-bag" data-bag aria-label="${bagLabel()} (${n})" aria-haspopup="dialog">${icon('bag',22)}<span class="bag-num" ${n?'':'hidden'}>${n>99?'99+':n}</span></button>`;
+}
+function saveCart(){
+ try{localStorage.setItem(storageKey,JSON.stringify(cart))}catch{}
+ const badge=one('.bag-num'),n=count(cart);
+ badge.hidden=!n;badge.textContent=n>99?'99+':n;
+ badge.parentNode.setAttribute('aria-label',bagLabel()+' ('+n+')');
+}
+function quickButton(id){
+ const label=t('Thêm vào giỏ hàng','Add to cart')+' · '+itemName(id);
+ return `<button class="quick" data-add="${id}" aria-label="${label}" title="${label}">${icon('bagAdd',21)}</button>`;
+}
+function shopCard(id){
+ const url=itemLink(id);
+ return `<article class="product">
+  <div class="shop-photo"><a class="frame" href="${url}">${itemPic(id)}</a>${quickButton(id)}</div>
+  <h3 class="card-title"><a href="${url}">${itemName(id)}</a></h3>
+  <span class="card-money">${basePrice(id)}</span>
+  <div class="shop-controls"><a class="see" href="${url}" aria-label="${see()} · ${itemName(id)}">${see()} ${icon('chevron',15)}</a><button class="btn primary" data-buy="${id}">${buy()}</button></div>
+ </article>`;
+}
+function giftBar(){
+ return `<div class="gift-shop"><span class="card-money">${basePrice(4)}</span><a href="${itemLink(4)}" class="see">${see()} ${icon('chevron',15)}</a>${quickButton(4)}<button class="btn primary" data-buy="4">${buy()}</button></div>`;
+}
+function qtyPicker(x,index='product'){
+ return `<div class="qty" data-row="${index}" role="group" aria-label="${t('Số lượng','Quantity')} · ${itemName(x.id)}"><button data-step="-1" ${x.qty<=1?'disabled':''} aria-label="${t('Giảm số lượng','Decrease quantity')}">${icon('minus',17)}</button><span aria-live="polite">${x.qty}</span><button data-step="1" ${x.qty>=999?'disabled':''} aria-label="${t('Tăng số lượng','Increase quantity')}">${icon('plus',17)}</button></div>`;
+}
+function picker(x,field,index='product'){
+ const sign=field==='z',list=sign?signs.map((s,i)=>[i,L(s[0])]):[[250,'250 g'],[300,'300 g']];
+ return `<span class="picker"><select data-field="${field}" data-index="${index}" aria-label="${sign?t('Cung hoàng đạo','Star sign'):t('Khối lượng','Weight')} · ${itemName(x.id)}">${list.map(([v,s])=>`<option value="${v}" ${x[field]===v?'selected':''}>${s}</option>`).join('')}</select>${icon('chevron',14)}</span>`;
+}
+function aroma(x){
+ const s=signs[x.z];
+ return `<div class="scent"><span class="frame">${zodiacPic(x.z)}</span><div><strong>${L(s[0])} · ${s[1]}</strong><p>${L(s[2])}</p></div></div>`;
+}
+function productPage(pd){
+ const x=choice,id=x.id,gift=id===4;
+ const info=gift?t('Bốn món quà dành riêng cho Song Ngư, gói trong hộp cứng 22 × 18 × 8 cm.','Four gifts for Pisces, nestled in a 22 × 18 × 8 cm keepsake box.'):L(goods[id][2]);
+ const care=gift?boxItems.map(b=>L(b[2])).join(' · '):L(goods[id][3]);
+ const next=gift?'gift':'products';
+ return `<article class="inside wrap pd">
+ <nav class="crumb" aria-label="${t('Điều hướng','Breadcrumb')}"><a href="#home">${t('Trang chủ','Home')}</a>${icon('chevron',13)}<a href="#${next}">${gift?t('Hộp quà','Gift box'):t('Sản phẩm','Products')}</a>${icon('chevron',13)}<span>${itemName(id)}</span></nav>
+ <div class="pd-grid">
+ <div class="frame pd-art" data-rise>${itemPic(id)}</div>
+ <section class="pd-content" data-rise>
+ <p class="kicker">GU BOX · ${gift?t('Hộp quà','Gift box'):t('Bộ sưu tập hoàng đạo','Zodiac collection')}</p>
+ <h1>${itemName(id)}</h1>
+ <div class="pd-price" aria-live="polite">${currency(unit(x))}</div>
+ <p class="pd-desc">${info}</p>
+ ${gift?'':`<div class="pd-variants"><label>${t('Cung hoàng đạo','Star sign')}${picker(x,'z')}</label>${id===0?`<label>${t('Khối lượng','Weight')}${picker(x,'size')}</label>`:''}</div>`}
+ ${id===0?aroma(x):''}
+ <div class="pd-qty">${t('Số lượng','Quantity')} ${qtyPicker(x)}</div>
+ <div class="pd-buttons"><button class="btn outline" data-add="current">${icon('bag',19)}${t('Thêm vào giỏ hàng','Add to cart')}</button><button class="btn primary" data-buy="current">${buy()}</button></div>
+ <details class="care" ${gift?'open':''}><summary>${gift?t('Bên trong hộp quà','In the box'):t('Thông tin sản phẩm','Product details')}${icon('chevron',16)}</summary><p>${care}</p></details>
+ </section></div></article>`;
+}
+
+function lineItem(x,i,editing){
+ const label=itemName(x.id),isBox=x.id===4;
+ const variants=[L(signs[x.z][0]),x.id===0?x.size+' g':''].filter(Boolean).join(' · ');
+ return `<article class="line-item">
+ <div class="frame">${itemPic(x.id)}</div>
+ <div class="line-main"><div class="line-head"><h3>${label}</h3>
+ ${editing?`<button class="erase" data-remove="${i}" aria-label="${t('Xóa','Remove')} ${label}">${icon('trash',17)}</button>`:''}</div>
+ ${editing&&!isBox?`<div class="line-options">${picker(x,'z',i)}${x.id===0?picker(x,'size',i):''}</div>`:`<span class="small">${isBox?'22 × 18 × 8 cm':variants}</span>`}
+ <div class="line-foot">${editing?qtyPicker(x,i):`<span>${x.qty} × ${currency(unit(x))}</span>`}<strong>${currency(unit(x)*x.qty)}</strong></div></div>
+ </article>`;
+}
+function paintBag(focus){
+ const editing=stage==='cart',done=stage==='done', items=editing?cart:order||cart;
+ const scroll=one('.bag-body',basket)?.scrollTop||0;
+ const title=editing?bagLabel():done?t('Hoàn tất mua thử','Demo complete'):t('Xem lại đơn hàng','Review order');
+ const shopMore=`<a class="btn primary" href="#products">${t('Khám phá sản phẩm','Explore gifts')} ${icon('chevron',16)}</a>`;
+ const empty=`<div class="bag-empty">${icon(done?'check':'bag',42)}<h3>${done?t('Cảm ơn bạn!','Thank you!'):t('Giỏ hàng đang trống','Your cart is empty')}</h3><p>${done?t('Bạn vừa hoàn tất đơn thử. Không có đơn hàng hay khoản thanh toán nào được gửi đi.','Demo complete. No order or payment was sent.'):t('Chọn một món quà theo cung của người bạn thương.','Find a gift that matches their star sign.')}</p>${shopMore}</div>`;
+ const dismiss=`<button class="bag-x" data-dismiss aria-label="${closeLabel()}">${icon('close',20)}</button>`;
+ basket.innerHTML=`<div class="bag-top"><h2 id="basket-title">${title}${editing?` <span>(${count(items)})</span>`:''}</h2></div>
+ ${done||!items.length?empty+dismiss:`<div class="bag-body">${items.map((x,i)=>lineItem(x,i,editing||!!order)).join('')}
+ ${editing?'':`<div class="trial">${icon('gift',20)}<p>${t('Đây là đơn thử với giá mẫu. Bạn sẽ không bị tính phí và cửa hàng sẽ không nhận đơn.','Demo order with sample prices. You will not be charged and the store will not receive an order.')}</p></div>`}</div>
+ <div class="bag-bottom"><div class="subtotal" aria-live="polite">${t('Tạm tính','Subtotal')}<strong>${currency(cost(items))}</strong></div>
+ <button class="btn primary" ${editing?'data-review':'data-finish'}>${editing?t('Tiến hành đặt hàng','Checkout'):t('Xác nhận đơn thử','Confirm demo order')} ${icon('chevron',16)}</button>
+ ${dismiss}<button class="continue" ${editing||order?'data-dismiss':'data-return'}>${editing?t('Tiếp tục mua sắm','Continue shopping'):order?t('Quay lại sản phẩm','Back to shopping'):t('Quay lại giỏ hàng','Back to cart')}</button></div>`}`;
+ const scroller=one('.bag-body',basket);
+ if(scroller)scroller.scrollTop=focus?scroll:0;
+ if(!basket.open)basket.showModal();
+ (focus&&one(focus,basket)||one('.bag-x',basket)).focus({preventScroll:true});
+}
+function showBag(item=null,buying=false){
+ if(menuOpen)menu(false);
+ if(modal.open)modal.close();
+ order=buying?[item]:null;stage=buying?'review':'cart';
+ if(item&&!buying){
+  const idx=cart.findIndex(x=>variant(x)===variant(item));
+  if(idx!==-1)item.qty=Math.min(999,item.qty+cart.splice(idx,1)[0].qty);
+  cart.unshift(item);saveCart();
+ }
+ paintBag();
+ if(motionOK())gsap.fromTo(basket,{xPercent:100},{xPercent:0,duration:.42,ease:'power3.out',overwrite:true,clearProps:'transform'});
+}
+function hideBag(){
+ if(motionOK())gsap.to(basket,{xPercent:100,duration:.23,ease:'power2.in',overwrite:true,onComplete:()=>{basket.close();gsap.set(basket,{clearProps:'transform'})}});
+ else basket.close();
+}
+basket.addEventListener('cancel',e=>{e.preventDefault();hideBag()});
+basket.addEventListener('click',e=>{
+ if(e.target!==basket)return;
+ const b=basket.getBoundingClientRect();
+ if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)hideBag();
+});
+basket.addEventListener('close',()=>{if(!basket.open){basket.innerHTML='';order=null}});
+function redrawItem(selector){
+ const pd=one('.pd');
+ one('.pd-price',pd).textContent=currency(unit(choice));
+ one('.qty',pd).outerHTML=qtyPicker(choice);
+ if(choice.id===0)one('.scent',pd).outerHTML=aroma(choice);
+ if(selector)(one(selector,pd)||one('.qty button:not(:disabled)',pd)).focus({preventScroll:true});
+}
+function updateBag(focus){
+ if(!order)saveCart();
+ paintBag(focus);
+}
+document.addEventListener('change',e=>{
+ const el=e.target;if(!el.matches('select[data-field]'))return;
+ const {index,field}=el.dataset;
+ if(index==='product'){
+   choice[field]=+el.value;
+   redrawItem();
+ }else{
+   const items=order||cart, x=items[+index];
+   x[field]=+el.value;
+   const twin=items.find(y=>x!==y&&variant(x)===variant(y));
+   if(twin){x.qty=Math.min(999,x.qty+twin.qty);items.splice(items.indexOf(twin),1)}
+   updateBag(`[data-index="${items.indexOf(x)}"][data-field="${field}"]`);
+ }
+});
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button');if(!btn)return;
+ const d=btn.dataset;
+ if('bag' in d)showBag();
+ if('dismiss' in d)hideBag();
+ if('add' in d||'buy' in d){
+   const id=d.add??d.buy;
+   showBag(id==='current'?{...choice}:{id:+id,z:11,size:250,qty:1},'buy' in d);
+ }
+ if('step' in d){
+   const i=btn.closest('.qty').dataset.row;
+   const x=i==='product'?choice:(order||cart)[+i];
+   x.qty=Math.max(1,Math.min(999,x.qty+Number(d.step)));
+   const selector=`[data-row="${i}"] [data-step="${x.qty===1?1:x.qty===999?-1:d.step}"]`;
+   if(i==='product')redrawItem(selector);else updateBag(selector);
+ }
+ if('remove' in d){
+   const items=order||cart;items.splice(+d.remove,1);
+   if(order&&!items.length){hideBag();return}
+   updateBag(`[data-remove="${Math.min(items.length-1,+d.remove)}"]`);
+ }
+ if('review' in d){stage='review';paintBag()}
+ if('return' in d){stage='cart';paintBag()}
+ if('finish' in d){if(!order){cart=[];saveCart()}stage='done';paintBag()}
+});
+
+
+// Track the active input method, including touch on hybrid devices.
+const rootElement=document.documentElement;
+function markTouch(){rootElement.classList.add('using-touch')}
+document.addEventListener('pointerdown',e=>{
+ rootElement.classList.toggle('using-touch',e.pointerType==='touch'||e.pointerType==='pen');
+},{capture:true,passive:true});
+if(!window.PointerEvent)document.addEventListener('touchstart',markTouch,{capture:true,passive:true});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Tab'||(!e.target.matches('input')&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter',' '].includes(e.key)))rootElement.classList.remove('using-touch');
+},true);
+
+// The visible viewport also accounts for the on-screen keyboard.
+function fitFinder(){
+ const v=window.visualViewport;
+ if(!v||!modal.open||!modal.classList.contains('finder'))return;
+ modal.classList.toggle('short-finder',v.height<480);
+ modal.style.setProperty('--visible-height',v.height+'px');
+ modal.style.setProperty('--visible-top',v.offsetTop+'px');
+}
+window.visualViewport?.addEventListener('resize',fitFinder);
+window.visualViewport?.addEventListener('scroll',fitFinder);
 const motionOK=()=>!reduce.matches && !!window.gsap;
 const closeLabel=()=>t('Đóng','Close');
 const xbutton=()=>`<button class="close-dialog" type="button" data-close aria-label="${closeLabel()}">${icon('close',19)}</button>`;
@@ -917,10 +1438,11 @@ const normalise=str=>str.trim().normalize("NFD").replace(/[\u0300-\u036f]/g,'').
 function openDialog(content,mode){
   const open=modal.open;
   modal.className=mode;
-  modal.innerHTML=xbutton()+content;
+  modal.innerHTML=content;
+  one(mode==='finder'?'.searcher':'.d-actions',modal).insertAdjacentHTML('beforeend',xbutton());
   if(!open) modal.showModal();
   modal.scrollTop=0;
-  if(mode==='finder')one('input',modal).focus({preventScroll:true});
+  if(mode==='finder'){fitFinder();one('input',modal).focus({preventScroll:true})}
   else one('.close-dialog',modal).focus({preventScroll:true});
   if(motionOK()){
     const target=open&&mode==='viewer'?all('.d-body,.d-scroll .frame',modal):modal;
@@ -940,7 +1462,7 @@ function detail(kind,swipe=0){
     pic=zodiacPic(index,L(name));
     body=`<p class="kicker">${t('Hương nến','Candle scent')} · ${dates}</p>${title(L(name))}<p>${L(short)}</p>
     <dl class="d-spec">${pyramid.map((notes,j)=>`<div><dt>${tags[j]}</dt><dd>${L(notes)}</dd></div>`).join('')}</dl>`;
-    actions=`${consult}<div class="steppers"><button class="circle back" data-detail="z${(index+11)%12}" aria-label="${t('Cung trước','Previous sign')}">${icon('chevron',16)}</button><button class="circle" data-detail="z${(index+1)%12}" aria-label="${t('Cung tiếp theo','Next sign')}">${icon('chevron',16)}</button></div>`;
+    actions=`<a class="btn primary" href="#san-pham/nen-thom/${index}">${t('Chọn nến','Choose candle')} ${icon('chevron',14)}</a><div class="steppers"><button class="circle back" data-detail="z${(index+11)%12}" aria-label="${t('Cung trước','Previous sign')}">${icon('chevron',16)}</button><button class="circle" data-detail="z${(index+1)%12}" aria-label="${t('Cung tiếp theo','Next sign')}">${icon('chevron',16)}</button></div>`;
   }else if(kind[0]==='p'){
     const [name,small,description,care]=goods[index];
     pic=photo('products',index,L(name));
@@ -1131,8 +1653,9 @@ function render(first=false){
   if(motion)motion.revert();
   menuOpen=false;
   document.documentElement.lang=lang;
-  document.title=route==='about'?t('Giới thiệu','About us')+' – GU BOX':route==='contact'?t('Liên hệ','Contact')+' – GU BOX':t('GU BOX – Hộp quà theo 12 cung hoàng đạo','GU BOX – Zodiac gifts');
-  const content=route==='about'?aboutPage():route==='contact'?contactPage():hero()+collection()+gift()+categories()+meaning()+story();
+  const pd=productRoute(route);
+  document.title=pd?itemName(pd.id)+' – GU BOX':route==='about'?t('Giới thiệu','About us')+' – GU BOX':route==='contact'?t('Liên hệ','Contact')+' – GU BOX':t('GU BOX – Hộp quà theo 12 cung hoàng đạo','GU BOX – Zodiac gifts');
+  const content=pd?productPage(pd):route==='about'?aboutPage():route==='contact'?contactPage():hero()+collection()+gift()+categories()+meaning()+story();
   toID('page').innerHTML=header()+'<main tabindex="-1" id="main">'+content+'</main>'+footer();
   all('header a[href="#'+route+'"]').forEach(a=>a.setAttribute('aria-current','page'));
   bindHeader();
@@ -1162,7 +1685,12 @@ document.addEventListener('click',event=>{
  if('menu' in data) menu(!menuOpen);
  if('language' in data)language(data.language,btn);
  if('search' in data)startSearch();
- if('detail' in data)detail(data.detail);
+ if('detail' in data){
+    if(data.detail.startsWith('p')){
+      if(modal.open)modal.close();
+      const hash=itemLink(+data.detail.slice(1));history.pushState(null,'',hash);navigate(hash);
+    }else detail(data.detail);
+ }
  if('close' in data)modal.close();
  if('part' in data)selectPart(+data.part);
  if('expand' in data)toggleGrid(btn);
@@ -1172,6 +1700,7 @@ document.addEventListener('click',event=>{
    event.preventDefault();
    if(modal.open)modal.close();
    const hash=btn.hash;
+   if(hash.startsWith('#san-pham/')&&route==='home'&&!location.hash)history.replaceState(null,'','#products');
    if(hash!=='#top'&&hash!=='#main'&&location.hash!==hash)history.pushState(null,'',hash);
    navigate(hash);
  }
@@ -1182,7 +1711,7 @@ modal.addEventListener('click',e=>{
    if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close();
  }
 });
-modal.addEventListener('close',()=>{if(!modal.open){modal.innerHTML='';modal.className='';}});
+modal.addEventListener('close',()=>{if(!modal.open){modal.innerHTML='';modal.className='';modal.style.removeProperty('--visible-height');modal.style.removeProperty('--visible-top');}});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&menuOpen){menu(false);one('[data-menu]').focus()}
  if(modal.open&&['ArrowLeft','ArrowRight'].includes(e.key))one(e.key==='ArrowLeft'?'.d-actions .back':'.d-actions .circle:not(.back)')?.click()
@@ -1206,15 +1735,17 @@ window.addEventListener('resize',updateBrowse,{passive:true});
 let route='home';
 function navigate(hash,initial=false){
  const key=hash.slice(1);
- const next=['about','contact'].includes(key)?key:['top','main'].includes(key)?route:'home';
+ const next=productRoute(key)||['about','contact'].includes(key)?key:['top','main'].includes(key)?route:'home';
  const changed=next!==route;
  route=next;
  if(modal.open)modal.close();
+ if(basket.open)basket.close();
  if(menuOpen)menu(false);
- if(initial||changed)render(initial);
+ if(changed&&productRoute(next))choice={...productRoute(next),qty:1,size:250};
+ if(initial||changed)render(initial&&!key);
  const target=['collection','gift','products','story','footer'].includes(key)?toID(key):null;
- if(!initial)showForNavigation();
- if(!initial)(target||toID('main')).focus({preventScroll:true});
+ if(!initial||target)showForNavigation();
+ if(!initial&&!target)toID('main').focus({preventScroll:true});
  if(target){
    target.setAttribute('tabindex','-1');
    target.focus({preventScroll:true});
@@ -1223,6 +1754,7 @@ function navigate(hash,initial=false){
  window.scrollTo({top:y,behavior:initial||changed||reduce.matches?'instant':'smooth'});
 }
 history.scrollRestoration='manual';
+if(location.protocol==='file:'&&!location.hash)history.replaceState(null,'','#products');
 window.addEventListener('popstate',()=>navigate(location.hash));
 navigate(location.hash,true);
 
