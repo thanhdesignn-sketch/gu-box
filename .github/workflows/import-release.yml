@@ -1,0 +1,25 @@
+name: Import GU BOX release
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract website files
+        run: |
+          unzip -o GU-BOX-GitHub.zip index.html editorial.webp hero.webp products.webp signs1.webp signs2.webp zalo.jpg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html editorial.webp hero.webp products.webp signs1.webp signs2.webp zalo.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract GU BOX static website"
+            git push
+          fi
