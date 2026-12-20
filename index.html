@@ -883,16 +883,14 @@ dialog{--pop-limit:min(80vh,900px)}
   padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)
  }
  .bag-x{position:relative;inset:auto;width:44px;height:44px}
- #basket .bag-top{display:block;padding-block:10px 14px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+ #basket .bag-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding-block:10px 12px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
  #basket .bag-top:active{cursor:grabbing}
- #basket .bag-top::before{content:'';display:block;flex:none;width:42px;height:5px;margin:0 auto 12px;background:#d6c1d0;border-radius:12px}
+ #basket .bag-top::before{content:'';grid-column:1/-1;justify-self:center;width:42px;height:5px;background:#d6c1d0;border-radius:12px}
  #basket .line-item{grid-template-columns:min(24%,104px) minmax(0,1fr)}
- .bag-top h2{padding-right:0}
- #basket .bag-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:16px var(--pad) 8px}
- .subtotal,.continue{grid-column:1/-1}
+ .bag-top h2{padding-right:0;display:flex;align-items:baseline;gap:.22em}
+ .bag-top h2 span{font:inherit;font-size:.9em;letter-spacing:-.025em}
+ #basket .bag-bottom{padding:16px var(--pad) 8px}
  .bag-bottom .btn{min-height:44px}
- #basket>.bag-x{margin:8px var(--pad) 16px auto}
- .bag-bottom .continue{justify-self:center}
 }
 @media(max-width:840px),(pointer:coarse){
  .d-layout .close-dialog,.searcher .close-dialog{
@@ -939,7 +937,8 @@ dialog{--pop-limit:min(80vh,900px)}
 @media(max-width:760px) and (max-height:510px), (pointer:coarse) and (max-width:960px) and (max-height:510px){
  #basket .bag-x{top:auto}
  #basket .bag-top,#basket .bag-bottom{padding-block:6px}
- #basket .bag-top::before{margin-bottom:3px;height:4px}
+ #basket .bag-top{row-gap:0}
+ #basket .bag-top::before{height:4px}
  #basket .bag-top h2{font-size:1.5rem}
 
  #basket .line-item{padding-block:12px}
@@ -1331,12 +1330,12 @@ function paintBag(focus){
  const shopMore=`<a class="btn primary" href="#products">${t('Khám phá sản phẩm','Explore gifts')} ${icon('chevron',16)}</a>`;
  const empty=`<div class="bag-empty">${icon(done?'check':'bag',42)}<h3>${done?t('Cảm ơn bạn!','Thank you!'):t('Giỏ hàng đang trống','Your cart is empty')}</h3><p>${done?t('Bạn vừa hoàn tất đơn thử. Không có đơn hàng hay khoản thanh toán nào được gửi đi.','Demo complete. No order or payment was sent.'):t('Chọn một món quà theo cung của người bạn thương.','Find a gift that matches their star sign.')}</p>${shopMore}</div>`;
  const dismiss=`<button class="bag-x" data-dismiss aria-label="${closeLabel()}">${icon('close',20)}</button>`;
- basket.innerHTML=`<div class="bag-top"><h2 id="basket-title">${title}${editing?` <span>(${count(items)})</span>`:''}</h2></div>
- ${done||!items.length?empty+dismiss:`<div class="bag-body">${items.map((x,i)=>lineItem(x,i,editing||!!order)).join('')}
+ basket.innerHTML=`<div class="bag-top"><h2 id="basket-title">${title}${editing?` <span>(${count(items)})</span>`:''}</h2>${dismiss}</div>
+ ${done||!items.length?empty:`<div class="bag-body">${items.map((x,i)=>lineItem(x,i,editing||!!order)).join('')}
  ${editing?'':`<div class="trial">${icon('gift',20)}<p>${t('Đây là đơn thử với giá mẫu. Bạn sẽ không bị tính phí và cửa hàng sẽ không nhận đơn.','Demo order with sample prices. You will not be charged and the store will not receive an order.')}</p></div>`}</div>
  <div class="bag-bottom"><div class="subtotal" aria-live="polite">${t('Tạm tính','Subtotal')}<strong>${currency(cost(items))}</strong></div>
  <button class="btn primary" ${editing?'data-review':'data-finish'}>${editing?t('Tiến hành đặt hàng','Checkout'):t('Xác nhận đơn thử','Confirm demo order')} ${icon('chevron',16)}</button>
- ${dismiss}<button class="continue" ${editing||order?'data-dismiss':'data-return'}>${editing?t('Tiếp tục mua sắm','Continue shopping'):order?t('Quay lại sản phẩm','Back to shopping'):t('Quay lại giỏ hàng','Back to cart')}</button></div>`}`;
+ <button class="continue" ${editing||order?'data-dismiss':'data-return'}>${editing?t('Tiếp tục mua sắm','Continue shopping'):order?t('Quay lại sản phẩm','Back to shopping'):t('Quay lại giỏ hàng','Back to cart')}</button></div>`}`;
  const scroller=one('.bag-body',basket);
  if(scroller)scroller.scrollTop=focus?scroll:0;
  if(!basket.open)basket.showModal();
@@ -1363,7 +1362,7 @@ function hideBag(){
 // Only the header drags. The list keeps native scrolling and selection.
 let bagDrag=null;
 basket.addEventListener('pointerdown',e=>{
- if(!e.isPrimary||e.button!==0||!e.target.closest('.bag-top')||!isBagSheet())return;
+ if(!e.isPrimary||e.button!==0||!e.target.closest('.bag-top')||e.target.closest('.bag-x')||!isBagSheet())return;
  if(window.gsap)gsap.killTweensOf(basket);
  basket.setPointerCapture(e.pointerId);
  bagDrag={id:e.pointerId,start:e.clientY,dy:0};
