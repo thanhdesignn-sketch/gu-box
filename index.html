@@ -988,6 +988,72 @@ html.using-touch .query input:focus{border-color:#bc9bb5}
 .short-finder .result{min-height:56px;padding:5px 6px;gap:10px}
 .short-finder .result .frame{width:42px;height:42px}
 .short-finder .result .small{font-size:.74rem}
+
+/* On phones keep the title, dismissal and shopping controls in reach.
+   Only the scent notes scroll, including when the device is rotated. */
+.d-grip,.z-date{display:none}
+.z-head,.z-notes{display:contents}
+@media (max-width:760px), (max-width:840px) and (max-height:540px), (pointer:coarse) and (max-width:960px) and (max-height:540px){
+ :root:has(#modal[open] .zodiac){scrollbar-gutter:auto}
+ #modal.viewer:has(.zodiac){
+   --scent-sheet:1;inset:auto 0 0;margin:0;width:100%;max-width:none;
+   border-radius:26px 26px 0 0;box-shadow:0 -10px 48px #2808251a
+ }
+ #modal .d-layout.zodiac{
+   --edge:clamp(16px,5vw,24px);--art:clamp(82px,min(27vw,15vh),122px);
+   display:grid;height:auto;min-height:0;max-height:var(--pop-limit);
+   grid-template-columns:var(--art) minmax(0,1fr) 44px;
+   grid-template-rows:30px auto minmax(0,1fr) auto;
+   column-gap:clamp(10px,3.6vw,18px);
+   padding:0 max(var(--edge),env(safe-area-inset-right)) 0 max(var(--edge),env(safe-area-inset-left))
+ }
+ #modal .zodiac .d-grip{
+   display:grid;grid-area:1/1/2/-1;place-items:center;touch-action:none;cursor:grab;
+   user-select:none;-webkit-user-select:none
+ }
+ .zodiac .d-grip::before{content:"";width:42px;height:5px;border-radius:9px;background:#d6c1d0}
+ #modal .zodiac .d-scroll,#modal .zodiac .d-body{display:contents}
+ #modal.viewer .zodiac .d-scroll .frame{
+   grid-area:2/1;width:var(--art);height:var(--art);aspect-ratio:1;max-height:none;
+   align-self:center;border-radius:16px;touch-action:pan-y pinch-zoom
+ }
+ #modal .zodiac .z-head{grid-area:2/2;display:block;align-self:center;min-width:0;touch-action:none;user-select:none;-webkit-user-select:none}
+ #modal .zodiac .kicker{font-size:.75rem;letter-spacing:.1em}
+ .zodiac .z-period{display:none}
+ #modal .zodiac .d-body h2{font-size:clamp(1.65rem,7.5vw,2.125rem);line-height:1.12;margin:7px 0 2px;overflow-wrap:anywhere}
+ .zodiac .z-date{display:block;font-size:.825rem;color:var(--soft);font-variant-numeric:tabular-nums}
+ #modal .zodiac .close-dialog{position:absolute;inset:30px max(var(--edge),env(safe-area-inset-right)) auto auto;min-width:44px;min-height:44px;background:#f5eaf0;border:none;color:var(--plum)}
+ #modal .zodiac .z-notes{display:block;grid-area:3/1/4/-1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y pinch-zoom;margin-top:16px}
+ #modal .zodiac .z-notes p{margin:0 0 15px;font-size:1rem;line-height:1.5;text-wrap:pretty}
+ #modal .zodiac .d-spec{margin:0}
+ #modal .zodiac .d-spec div{grid-template-columns:minmax(84px,26%) minmax(0,1fr);gap:12px;padding:11px 0;line-height:1.5;font-size:.875rem;overflow-wrap:anywhere}
+ #modal .zodiac .d-spec dd{text-wrap:pretty}
+ #modal .zodiac .d-actions{
+   grid-area:4/1/5/-1;--size:46px;--hit:0px;--label:.9rem;--px:9px;
+   padding:14px 0 max(16px,env(safe-area-inset-bottom));gap:16px;border-top:1px solid var(--line)
+ }
+ #modal .zodiac .steppers{order:-1;margin:0;gap:8px}
+ #modal .zodiac .circle svg{width:18px;height:18px}
+ #modal .zodiac .d-actions .btn{flex:1;white-space:normal;gap:8px}
+}
+@media(max-width:360px){
+ #modal .zodiac .d-actions{--size:44px;--label:.835rem;gap:12px}
+ #modal .zodiac .d-spec div{font-size:.8125rem;gap:8px;padding:9px 0}
+ #modal .zodiac .z-notes p{font-size:.9rem;margin-bottom:12px}
+}
+@media(max-height:620px) and (max-width:760px), (max-width:840px) and (max-height:540px), (pointer:coarse) and (max-width:960px) and (max-height:540px){
+ #modal .d-layout.zodiac{--art:64px;grid-template-rows:22px auto minmax(0,1fr) auto}
+ #modal .zodiac .close-dialog{top:22px}
+ #modal .zodiac .z-head h2{font-size:1.5rem;margin:0}
+ #modal .zodiac .z-head .kicker{display:none}
+ #modal .zodiac .z-notes{margin-top:10px}
+ #modal .zodiac .d-spec div{padding-block:7px}
+ #modal .zodiac .d-actions{--size:44px;padding-block:8px max(8px,env(safe-area-inset-bottom))}
+}
+@media (min-width:568px) and (max-width:840px) and (max-height:540px), (pointer:coarse) and (min-width:568px) and (max-width:960px) and (max-height:540px){
+ #modal .zodiac .z-notes p{margin-bottom:7px}
+ #modal .zodiac .d-spec div{padding-block:5px}
+}
 </style>
 </head>
 <body>
@@ -1480,7 +1546,7 @@ function openDialog(content,mode){
   else one('.close-dialog',modal).focus({preventScroll:true});
   if(motionOK()){
     const target=open&&mode==='viewer'?all('.d-body,.d-scroll .frame',modal):modal;
-    gsap.fromTo(target,{y:open?6:16,opacity:.4},{y:0,opacity:1,duration:.32,ease:'power3.out',overwrite:true,clearProps:'transform,opacity'});
+    gsap.fromTo(target,{y:open?6:scentSheet()?modal.offsetHeight:16,opacity:.4},{y:0,opacity:1,duration:.32,ease:'power3.out',overwrite:true,clearProps:'transform,opacity'});
   }
 }
 function detail(kind,swipe=0){
@@ -1494,8 +1560,9 @@ function detail(kind,swipe=0){
     const [name,dates,short,...pyramid]=signs[index];
     const tags=[t('Hương đầu','Top notes'),t('Hương giữa','Heart notes'),t('Hương cuối','Base notes')];
     pic=zodiacPic(index,L(name));
-    body=`<p class="kicker">${t('Hương nến','Candle scent')} · ${dates}</p>${title(L(name))}<p>${L(short)}</p>
-    <dl class="d-spec">${pyramid.map((notes,j)=>`<div><dt>${tags[j]}</dt><dd>${L(notes)}</dd></div>`).join('')}</dl>`;
+    body=`<div class="z-head"><p class="kicker">${t('Hương nến','Candle scent')}<span class="z-period"> · ${dates}</span></p>${title(L(name))}<span class="z-date">${dates}</span></div>
+    <div class="z-notes"><p>${L(short)}</p>
+    <dl class="d-spec">${pyramid.map((notes,j)=>`<div><dt>${tags[j]}</dt><dd>${L(notes)}</dd></div>`).join('')}</dl></div>`;
     actions=`<a class="btn primary" href="#san-pham/nen-thom/${index}">${t('Chọn nến','Choose candle')} ${icon('chevron',14)}</a><div class="steppers"><button class="circle back" data-detail="z${(index+11)%12}" aria-label="${t('Cung trước','Previous sign')}">${icon('chevron',16)}</button><button class="circle" data-detail="z${(index+1)%12}" aria-label="${t('Cung tiếp theo','Next sign')}">${icon('chevron',16)}</button></div>`;
   }else if(kind[0]==='p'){
     const [name,small,description,care]=goods[index];
@@ -1510,6 +1577,7 @@ function detail(kind,swipe=0){
   }
   const previous=document.activeElement,step=previous?.closest('.d-actions')?previous.classList.contains('back')?'back':'next':'';
   openDialog(`<div class="d-layout${kind[0]==='z'?' zodiac':''}">
+    ${kind[0]==='z'?'<div class="d-grip" aria-hidden="true"></div>':''}
     <div class="d-scroll"><div class="frame">${pic}</div><div class="d-body">${body}</div></div>
     <div class="d-actions">${actions}</div>
   </div>`,'viewer');
@@ -1751,10 +1819,33 @@ document.addEventListener('keydown',e=>{
  if(modal.open&&['ArrowLeft','ArrowRight'].includes(e.key))one(e.key==='ArrowLeft'?'.d-actions .back':'.d-actions .circle:not(.back)')?.click()
 });
 matchMedia('(min-width:1021px)').addEventListener('change',()=>{if(menuOpen)menu(false)});
+// Reserve vertical drags on the grip and title for dismissal, never on the notes.
+const scentSheet=()=>getComputedStyle(modal).getPropertyValue('--scent-sheet').trim()==='1';
+let scentDrag=null;
+modal.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0||!e.target.closest('.d-grip,.z-head')||!scentSheet())return;
+ modal.setPointerCapture(e.pointerId);
+ scentDrag={id:e.pointerId,y:e.clientY,dy:0};
+});
+modal.addEventListener('pointermove',e=>{
+ if(e.pointerId!==scentDrag?.id)return;
+ scentDrag.dy=Math.max(0,e.clientY-scentDrag.y);
+ if(!reduce.matches)modal.style.translate='0 '+scentDrag.dy+'px';
+});
+function endScentDrag(e){
+ if(e.pointerId!==scentDrag?.id)return;
+ const dy=scentDrag.dy;
+ scentDrag=null;
+ modal.style.removeProperty('translate');
+ if(e.type==='pointerup'&&dy>Math.min(85,modal.offsetHeight*.2))modal.close();
+ else if(dy&&!reduce.matches)modal.animate([{translate:'0 '+dy+'px'},{translate:'0 0'}],{duration:180,easing:'ease-out'});
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])modal.addEventListener(type,endScentDrag);
+modal.addEventListener('close',()=>{scentDrag=null;modal.style.removeProperty('translate')});
 let swipeStart=null;
 modal.addEventListener('touchstart',e=>{
  const touch=e.touches[0];
- swipeStart=e.touches.length===1&&e.target.closest('.frame')&&one('.d-actions .steppers',modal)?{x:touch.clientX,y:touch.clientY,time:e.timeStamp}:null;
+ swipeStart=e.touches.length===1&&e.target.closest(scentSheet()?'.frame,.z-head,.z-notes':'.frame')&&one('.d-actions .steppers',modal)?{x:touch.clientX,y:touch.clientY,time:e.timeStamp}:null;
 },{passive:true});
 modal.addEventListener('touchcancel',()=>swipeStart=null,{passive:true});
 modal.addEventListener('touchend',e=>{
